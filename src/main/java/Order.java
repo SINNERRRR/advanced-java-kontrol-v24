@@ -9,7 +9,7 @@ public class Order extends BaseForOrder {
     private OrderStatus status;
 
 
-    public Order(String id, OrderItem[] items, String deliveryAddress, double totalAmount, OrderStatus status) {
+    public Order(String id, OrderItem[] items, String deliveryAddress, OrderStatus status) {
         super(id);
         if (items == null) {
             this.items = new OrderItem[0];
@@ -29,6 +29,10 @@ public class Order extends BaseForOrder {
     }
     public double getTotalAmount() {
         return totalAmount;
+    }
+
+    public Order(String id, OrderItem[] items, String deliveryAddress) {
+        this(id, items, deliveryAddress, OrderStatus.PENDING);
     }
 
     public void setTotalAmount(double totalAmount) {
